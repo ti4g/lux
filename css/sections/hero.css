@@ -1,0 +1,124 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+.hero__terminal {
+  max-width: 700px;
+  width: 100%;
+}
+
+.hero__lines {
+  margin-bottom: var(--space-md);
+}
+
+.hero__line {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.8;
+  min-height: 1.8em;
+  visibility: hidden;
+}
+
+.hero__line.typed {
+  visibility: visible;
+}
+
+.hero__line--blank {
+  height: 1.8em;
+}
+
+.hero__brand {
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero__brand.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero__prompt {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.5em;
+  vertical-align: middle;
+}
+
+.hero__subtitle {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+  font-weight: 400;
+}
+
+.hero__tagline {
+  font-size: var(--fs-md);
+  color: var(--text);
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+}
+
+.hero__tagline.visible {
+  opacity: 1;
+  transition: opacity 0.6s ease 0.3s;
+}
+
+.hero__arrow {
+  color: var(--accent);
+  margin-right: var(--space-xs);
+}
+
+.hero__cta {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero__cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+/* Blinking cursor */
+.hero__cursor {
+  position: fixed;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  animation: blink 1s step-end infinite;
+  pointer-events: none;
+  z-index: 2;
+  display: none;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .hero__subtitle {
+    letter-spacing: 0.2em;
+    font-size: var(--fs-xs);
+  }
+}
